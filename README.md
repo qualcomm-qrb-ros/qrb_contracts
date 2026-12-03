@@ -44,6 +44,9 @@ qrb_contracts/
 │       │   ├── SystemStateDescriptor.hpp         # RangerSystemStateDescriptor
 │       │   ├── MotionStateDescriptor.hpp         # RangerMotionStateDescriptor
 │       │   └── ActuatorStateArrayDescriptor.hpp  # RangerActuatorStateArrayDescriptor
+│       ├── Vendor/Livox/                         # Livox LiDAR, namespace QRB::Memory::Vendor::Livox
+│       │   ├── LivoxTypes.hpp                    # CustomPoint_t
+│       │   └── CustomMsgDescriptor.hpp           # CustomMsgDescriptor
 │       └── Vision/
 │           ├── ObjectDetectionDescriptor.hpp     # ObjectDetectionDescriptor (common base)
 │           ├── ObjectDetection2dDescriptor.hpp   # ObjectDetection2dDescriptor
@@ -80,6 +83,7 @@ qrb_contracts/
 │       │   └── point_cloud2.proto
 │       ├── vendor/agilex/v1/                 # system_state, motion_state, motor_state,
 │       │                                     # driver_state, actuator_state, actuator_state_array
+│       ├── vendor/livox/v1/                  # custom_msg (CustomMsg, CustomPoint)
 │       └── vision/v1/
 │           ├── object_hypothesis.proto
 │           ├── object_hypothesis_with_pose.proto
@@ -113,6 +117,7 @@ QC::Memory::QCBufferDescriptorBase_t
     ├── QRB::Memory::Vendor::Agilex::RangerSystemStateDescriptor_t         (Vendor/Agilex/SystemStateDescriptor.hpp)
     ├── QRB::Memory::Vendor::Agilex::RangerMotionStateDescriptor_t         (Vendor/Agilex/MotionStateDescriptor.hpp)
     ├── QRB::Memory::Vendor::Agilex::RangerActuatorStateArrayDescriptor_t  (Vendor/Agilex/ActuatorStateArrayDescriptor.hpp)
+    ├── QRB::Memory::Vendor::Livox::CustomMsgDescriptor_t                  (Vendor/Livox/CustomMsgDescriptor.hpp)
     └── QRB::Memory::ObjectDetectionDescriptor_t        (Vision/ObjectDetectionDescriptor.hpp, abstract)
         ├── QRB::Memory::ObjectDetection2dDescriptor_t  (Vision/ObjectDetection2dDescriptor.hpp)
         └── QRB::Memory::ObjectDetection3dDescriptor_t  (Vision/ObjectDetection3dDescriptor.hpp)
@@ -232,6 +237,12 @@ Messages of a robot or sensor vendor, not of ROS 2, go under `Vendor/<Vendor>/` 
 `QRB::Memory::Vendor::Agilex` and `qrb.contract.vendor.agilex.v1`. `Vendor/Agilex/`
 mirrors the `ranger_msgs` of [ranger_ros2](https://github.com/agilexrobotics/ranger_ros2)
 (`SystemState`, `MotionState`, `ActuatorStateArray`).
+`Vendor/Livox/` mirrors `livox_ros_driver2/CustomMsg` of
+[livox_ros_driver2](https://github.com/Livox-SDK/livox_ros_driver2): `CustomMsgDescriptor_t`
+holds the message fields (`timebase`, `point_num`, `lidar_id`, `rsvd` and the header), its
+buffer the points, one `CustomPoint_t` each, in the 20-byte layout of
+`livox_ros_driver2::msg::CustomPoint`. `vendor/livox/v1/custom_msg.proto` is its proto
+contract, with the points as repeated `CustomPoint`.
 
 #### `PointCloudDescriptor_t`
 Mirrors `sensor_msgs/PointCloud2`. The raw point data is stored in the DMA
@@ -333,6 +344,8 @@ code.
 | `ranger_msgs/DriverState` | `vendor/agilex/v1/driver_state.proto` |
 | `ranger_msgs/ActuatorState` | `vendor/agilex/v1/actuator_state.proto` |
 | `ranger_msgs/ActuatorStateArray` | `vendor/agilex/v1/actuator_state_array.proto` |
+| `livox_ros_driver2/CustomPoint` | `vendor/livox/v1/custom_msg.proto` |
+| `livox_ros_driver2/CustomMsg` | `vendor/livox/v1/custom_msg.proto` |
 | `vision_msgs/ObjectHypothesis` | `vision/v1/object_hypothesis.proto` |
 | `vision_msgs/ObjectHypothesisWithPose` | `vision/v1/object_hypothesis_with_pose.proto` |
 | `vision_msgs/Point2D` | `vision/v1/point_2d.proto` |

@@ -1,0 +1,27 @@
+syntax = "proto3";
+
+package qrb.contract.vendor.livox.v1;
+
+import "qrb/contract/common/v1/header.proto";
+
+// Mirrors livox_ros_driver2/CustomPoint of https://github.com/Livox-SDK/livox_ros_driver2.
+message CustomPoint {
+    uint32 offset_time  = 1;  // ns after CustomMsg.timebase.
+    float  x            = 2;  // m
+    float  y            = 3;  // m
+    float  z            = 4;  // m
+    uint32 reflectivity = 5;  // 0..255.
+    uint32 tag          = 6;  // Livox point tag, 0..255.
+    uint32 line         = 7;  // Laser line, 0..255.
+}
+
+// Mirrors livox_ros_driver2/CustomMsg of https://github.com/Livox-SDK/livox_ros_driver2.
+// C++: QRB::Memory::Vendor::Livox::CustomMsgDescriptor_t.
+message CustomMsg {
+    qrb.contract.common.v1.Header header    = 1;  // stamp equals timebase.
+    uint64                        timebase  = 2;  // Time of the first point in ns.
+    uint32                        point_num = 3;  // Number of points.
+    uint32                        lidar_id  = 4;  // Lidar index, 0..255.
+    bytes                         rsvd      = 5;  // Reserved, 3 bytes.
+    repeated CustomPoint          points    = 6;  // point_num entries.
+}
