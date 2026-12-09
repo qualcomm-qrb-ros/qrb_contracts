@@ -70,8 +70,8 @@ static_assert( std::is_standard_layout<JointState_t>::value,
  * QC_BUFFER_TYPE_CUSTOM_4 is shared with other descriptors without a dedicated tag,
  * as in TFMessageDescriptor_t; the tag alone does not identify the C++ payload type.
  *
- * @param timestampNs  Frame acquisition time in nanoseconds. Producer and consumer
- *                     must agree on the clock domain before mapping to ROS Header.stamp.
+ * @param timestampNs  Frame acquisition time in nanoseconds (CLOCK_REALTIME),
+ *                     matching ROS 2 std_msgs/Header.stamp.
  * @param frameId      Reference frame, matching ROS Header.frame_id.
  * @param jointCount   Number of valid JointState_t records.
  */
@@ -155,7 +155,7 @@ public:
         return elementCount * sizeof( JointState_t );
     }
 
-    uint64_t  timestampNs; /**< Acquisition timestamp in the agreed clock domain (ns). */
+    uint64_t  timestampNs; /**< Acquisition timestamp (ns, CLOCK_REALTIME). */
     FrameId_t frameId;     /**< Fixed-capacity reference frame identifier. */
     uint32_t  jointCount;  /**< Number of valid joints in the DMA payload. */
 

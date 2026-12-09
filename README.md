@@ -98,6 +98,14 @@ qrb_contracts/
 All descriptors inherit from `QC::Memory::BufferDescriptor_t` (defined in `qcnode`)
 and live in the `QRB::Memory` namespace.
 
+### Timestamp clock
+
+Every `timestampNs` is in nanoseconds on `CLOCK_REALTIME`, the clock of ROS 2
+`std_msgs/Header.stamp`, so a descriptor maps to a ROS message and to the proto
+`Header.stamp` with no conversion. A sensor clock may be used only if it is
+synchronised to `CLOCK_REALTIME` (e.g. PTP/gPTP). Consumers that mix timestamps of
+several descriptors, such as a TF lookup at the stamp of a point cloud, rely on this.
+
 ### Inheritance
 
 ```
@@ -214,8 +222,8 @@ Units are rad, rad/s, N·m for revolute joints and m, m/s, N for prismatic joint
 Construct records in aligned storage, allocate enough bytes for the offset
 and `CalcBufferSize(jointCount)`, and set `validSize` to that payload size.
 `GetJointPtr()` checks index, full-frame bounds and alignment; copies retain
-buffer references, not payload ownership. Check fixed-string assignment status
-and agree on the timestamp clock domain. Identify the descriptor by C++ type,
+buffer references, not payload ownership. Check fixed-string assignment status.
+Identify the descriptor by C++ type,
 not the shared `QC_BUFFER_TYPE_CUSTOM_4` tag.
 
 The matching `sensor/v1/joint_state.proto` preserves ROS parallel arrays and

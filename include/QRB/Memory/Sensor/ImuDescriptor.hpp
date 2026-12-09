@@ -39,7 +39,7 @@ namespace Memory
  * @param id            User-assigned identifier to distinguish the buffer.
  *
  * New Members:
- * @param timestampNs                     Acquisition timestamp in nanoseconds (CLOCK_MONOTONIC),
+ * @param timestampNs                     Acquisition timestamp in nanoseconds (CLOCK_REALTIME),
  *                                        matching ROS 2 std_msgs/Header.stamp.
  * @param frameId                         Coordinate frame of the IMU (e.g. "imu_link"),
  *                                        matching ROS 2 std_msgs/Header.frame_id.
@@ -94,7 +94,7 @@ public:
     // Data members
     // -------------------------------------------------------------------------
 
-    uint64_t     timestampNs;                             /**< Acquisition timestamp (ns, CLOCK_MONOTONIC). */
+    uint64_t     timestampNs;                             /**< Acquisition timestamp (ns, CLOCK_REALTIME). */
     FrameId_t    frameId;                                 /**< Coordinate frame identifier (e.g. "imu_link"). */
 
     Quaternion_t orientation;                             /**< Orientation quaternion (x, y, z, w). */

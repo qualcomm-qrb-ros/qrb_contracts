@@ -43,7 +43,7 @@ namespace Memory
  * @param id            User-assigned identifier to distinguish the buffer.
  *
  * New Members:
- * @param timestampNs  Acquisition timestamp in nanoseconds (CLOCK_MONOTONIC),
+ * @param timestampNs  Acquisition timestamp in nanoseconds (CLOCK_REALTIME),
  *                     matching ROS 2 std_msgs/Header.stamp.
  * @param frameId      Coordinate frame in which the pose is expressed
  *                     (e.g. "base_link", "camera_link"), matching ROS 2 std_msgs/Header.frame_id.
@@ -98,7 +98,7 @@ public:
     // Data members
     // -------------------------------------------------------------------------
 
-    uint64_t  timestampNs;   /**< Acquisition timestamp (ns, CLOCK_MONOTONIC). */
+    uint64_t  timestampNs;   /**< Acquisition timestamp (ns, CLOCK_REALTIME). */
     FrameId_t frameId;       /**< Coordinate frame identifier. */
     Pose_t    pose;          /**< 6-DOF pose. */
 
