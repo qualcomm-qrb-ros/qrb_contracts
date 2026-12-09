@@ -27,7 +27,7 @@ namespace Memory
  * @brief POD representation of a single stamped transform stored in the DMA buffer,
  *        matching ROS 2 geometry_msgs/TransformStamped.
  *
- * @param timestampNs   Acquisition timestamp in nanoseconds (CLOCK_MONOTONIC),
+ * @param timestampNs   Acquisition timestamp in nanoseconds (CLOCK_REALTIME),
  *                      matching ROS 2 TransformStamped.header.stamp.
  * @param frameId       Parent (reference) frame, matching TransformStamped.header.frame_id.
  * @param childFrameId  Child frame whose origin is described in @c frameId,

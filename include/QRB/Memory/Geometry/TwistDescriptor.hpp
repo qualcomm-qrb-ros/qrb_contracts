@@ -42,7 +42,7 @@ namespace Memory
  * @param id            User-assigned identifier to distinguish the buffer.
  *
  * New Members:
- * @param timestampNs  Command timestamp in nanoseconds (CLOCK_MONOTONIC),
+ * @param timestampNs  Command timestamp in nanoseconds (CLOCK_REALTIME),
  *                     matching ROS 2 std_msgs/Header.stamp.
  * @param frameId      Coordinate frame in which the twist is expressed
  *                     (e.g. "base_link"), matching ROS 2 std_msgs/Header.frame_id. A
@@ -97,7 +97,7 @@ public:
     // Data members
     // -------------------------------------------------------------------------
 
-    uint64_t    timestampNs;  /**< Command timestamp (ns, CLOCK_MONOTONIC). */
+    uint64_t    timestampNs;  /**< Command timestamp (ns, CLOCK_REALTIME). */
     FrameId_t   frameId;      /**< Frame in which the twist is expressed. */
     Twist_t     twist;        /**< Commanded velocity. */
 

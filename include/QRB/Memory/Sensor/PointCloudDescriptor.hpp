@@ -249,7 +249,7 @@ public:
  * @param rowStep       Byte stride between consecutive rows; at least @c pointStep * @c width,
  *                      larger when rows carry trailing padding (as in ROS 2 PointCloud2).
  * @param isDense       True if the cloud contains no invalid (NaN/Inf) points.
- * @param timestampNs   Acquisition timestamp in nanoseconds (CLOCK_MONOTONIC).
+ * @param timestampNs   Acquisition timestamp in nanoseconds (CLOCK_REALTIME).
  * @param frameId       Coordinate frame in which the points are expressed
  *                      (e.g. "lidar_link", "base_link"), a @c FrameId_t, a fixed-capacity string
  *                      of at most QRB_FRAME_ID_MAX_LEN characters.
@@ -345,7 +345,7 @@ public:
     uint32_t                  pointStep;    /**< Bytes per point. */
     uint32_t                  rowStep;      /**< Bytes per row (>= pointStep * width). */
     bool                      isDense;      /**< True if no NaN/Inf points are present. */
-    uint64_t                  timestampNs;  /**< Acquisition timestamp (ns, CLOCK_MONOTONIC). */
+    uint64_t                  timestampNs;  /**< Acquisition timestamp (ns, CLOCK_REALTIME). */
     FrameId_t                 frameId;      /**< Coordinate frame identifier. */
 
 } PointCloudDescriptor_t;

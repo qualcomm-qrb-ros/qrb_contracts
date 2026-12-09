@@ -123,7 +123,7 @@ struct DetectionRaw
  * @param id            User-assigned identifier to distinguish the buffer.
  *
  * New Members:
- * @param timestampNs  Acquisition timestamp in nanoseconds (CLOCK_MONOTONIC),
+ * @param timestampNs  Acquisition timestamp in nanoseconds (CLOCK_REALTIME),
  *                     matching ROS 2 std_msgs/Header.stamp.
  * @param frameId      Coordinate frame in which all detections are expressed
  *                     (e.g. "camera_link", "lidar_link"),
@@ -163,7 +163,7 @@ public:
     // Data members
     // -------------------------------------------------------------------------
 
-    uint64_t  timestampNs; /**< Acquisition timestamp (ns, CLOCK_MONOTONIC). */
+    uint64_t  timestampNs; /**< Acquisition timestamp (ns, CLOCK_REALTIME). */
     FrameId_t frameId;     /**< Coordinate frame identifier. */
     uint32_t  objCount;    /**< Number of valid detection records in the DMA buffer. */
 

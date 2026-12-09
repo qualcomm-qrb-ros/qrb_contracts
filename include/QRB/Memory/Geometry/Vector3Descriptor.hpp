@@ -44,7 +44,7 @@ namespace Memory
  * @param id            User-assigned identifier to distinguish the buffer.
  *
  * New Members:
- * @param timestampNs  Acquisition timestamp in nanoseconds (CLOCK_MONOTONIC),
+ * @param timestampNs  Acquisition timestamp in nanoseconds (CLOCK_REALTIME),
  *                     matching ROS 2 std_msgs/Header.stamp.
  * @param frameId      Coordinate frame in which the vector is expressed
  *                     (e.g. "base_link"), matching ROS 2 std_msgs/Header.frame_id. A
@@ -99,7 +99,7 @@ public:
     // Data members
     // -------------------------------------------------------------------------
 
-    uint64_t   timestampNs;   /**< Acquisition timestamp (ns, CLOCK_MONOTONIC). */
+    uint64_t   timestampNs;   /**< Acquisition timestamp (ns, CLOCK_REALTIME). */
     FrameId_t  frameId;       /**< Frame in which the vector is expressed. */
     Vector3d_t vector;        /**< The 3-D vector. */
 
