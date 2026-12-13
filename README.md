@@ -2,7 +2,11 @@
 
 Shared interface contracts for the QRB (Qualcomm Robotics) platform.
 This repository defines the C++ buffer descriptors and Protocol Buffer schemas
-used to describe robotics sensor data across nodes and services.
+used to describe robotics sensor data and commands across nodes and services.
+
+The [joint position command](docs/joint_command.md) adds a graph-level control
+contract (`Control/JointCommandBufferDescriptor.hpp` and `control/v1/joint_command.proto`).
+It is independent of QSIM's wire protocol and does not add a transport dependency.
 
 ## Overview
 
@@ -13,7 +17,7 @@ used to describe robotics sensor data across nodes and services.
 | **C++ Descriptors** | `include/` | In-process / DMA buffer metadata, used between QCNodes |
 | **Protobuf Schemas** | `proto/` | Serialization schemas for cross-machine transport (e.g. cloud upload) |
 
-Both layers mirror [ROS 2](https://docs.ros.org/en/rolling/) message definitions
+The sensor and geometry contracts mirror [ROS 2](https://docs.ros.org/en/rolling/) message definitions
 (`geometry_msgs`, `nav_msgs`, `sensor_msgs`, `vision_msgs`) to allow zero-copy or low-overhead
 mapping between the two representations.
 

@@ -1,0 +1,25 @@
+// Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+// SPDX-License-Identifier: BSD-3-Clause-Clear
+syntax = "proto3";
+
+package qrb.contract.control.v1;
+
+import "qrb/contract/common/v1/header.proto";
+
+// Graph-level position command, not a QSIM wire message. Consumers must reject
+// unknown/unspecified modes, non-finite values and empty or duplicate names.
+// The receiving controller defines the allowed joint set. The command does not
+// request interpolation, velocity/effort control, or acknowledge execution.
+message JointCommand {
+    enum Mode {
+        MODE_UNSPECIFIED = 0;
+        POSITION = 1;
+    }
+    message Target {
+        string name = 1;      // At most 63 UTF-8 bytes in the C++ Descriptor.
+        double position = 2;  // rad for revolute joints; m for prismatic joints.
+    }
+    qrb.contract.common.v1.Header header = 1; // Creation time, CLOCK_REALTIME.
+    Mode mode = 2;
+    repeated Target targets = 3;
+}
